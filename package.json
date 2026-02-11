@@ -1,0 +1,37 @@
+{
+  "name": "transit-game-monorepo",
+  "private": true,
+  "packageManager": "npm@10.5.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run -w services/api dev",
+    "dev:api": "npm run -w services/api dev",
+    "dev:admin": "npm run -w apps/admin dev",
+    "dev:mobile": "npm run -w apps/mobile start",
+    "build": "npm run -w packages/shared build && npm run -w services/api build && npm run -w apps/admin build",
+    "test": "npm run -w packages/shared test",
+    "lint": "npm run -w services/api lint",
+    "format": "npm run -w services/api format"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "5.3.5",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "overrides": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "fast-xml-parser": "5.3.5",
+    "@react-native-community/cli-platform-android": {
+      "fast-xml-parser": "5.3.5"
+    },
+    "@react-native-community/cli-platform-apple": {
+      "fast-xml-parser": "5.3.5"
+    }
+  }
+}

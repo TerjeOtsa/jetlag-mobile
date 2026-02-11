@@ -1,0 +1,9 @@
+
+> transit-game-mobile@0.1.0 start
+> expo start --clear --port 8092
+
+Starting project at C:\Users\terje\jetlag-mobile\apps\mobile
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8092
+Logs for your project will appear below.

@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+**/.expo/
+.env
+.env.*
+.DS_Store
+apps/mobile/.expo/
+apps/mobile/web-build/
+apps/admin/.next/
+services/api/dist/
+packages/shared/dist/
+infra/.data/

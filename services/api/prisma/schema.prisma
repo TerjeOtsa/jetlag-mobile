@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LobbyState {
+  open
+  closed
+}
+
+enum LobbyRole {
+  gm
+  player
+  spectator
+}
+
+enum MatchState {
+  planned
+  running
+  paused
+  completed
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  displayName  String
+  createdAt    DateTime       @default(now())
+  profile      PlayerProfile?
+  lobbyMembers LobbyMember[]
+}
+
+model PlayerProfile {
+  id        String @id @default(cuid())
+  userId    String @unique
+  handle    String
+  avatarUrl String?
+  timezone  String
+  user      User   @relation(fields: [userId], references: [id])
+}
+
+model Lobby {
+  id        String        @id @default(cuid())
+  code      String        @unique
+  createdBy String
+  createdAt DateTime      @default(now())
+  state     LobbyState    @default(open)
+  members   LobbyMember[]
+  matches   Match[]
+}
+
+model LobbyMember {
+  id       String    @id @default(cuid())
+  lobbyId  String
+  userId   String
+  role     LobbyRole @default(player)
+  teamId   String?
+  lobby    Lobby     @relation(fields: [lobbyId], references: [id])
+  user     User      @relation(fields: [userId], references: [id])
+}
+
+model Team {
+  id      String @id @default(cuid())
+  matchId String
+  name    String
+  color   String
+  match   Match  @relation(fields: [matchId], references: [id])
+}
+
+model Ruleset {
+  id        String   @id @default(cuid())
+  name      String
+  version   Int
+  mode      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  data      Json
+  matches   Match[]
+}
+
+model ContentPack {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  data      Json
+}
+
+model Match {
+  id             String       @id @default(cuid())
+  lobbyId        String?
+  mode           String
+  timezone       String
+  startAt        DateTime?
+  endAt          DateTime?
+  state          MatchState   @default(planned)
+  rulesetId      String
+  rulesetVersion Int
+  seed           String
+  revealPolicy   Json
+  ruleset        Ruleset      @relation(fields: [rulesetId], references: [id])
+  lobby          Lobby?       @relation(fields: [lobbyId], references: [id])
+  teams          Team[]
+  actions        Action[]
+  events         EventLog[]
+  coinLedger     CoinLedger[]
+  locationPings  LocationPing[]
+}
+
+model EventLog {
+  id        String   @id @default(cuid())
+  matchId   String
+  type      String
+  timestamp DateTime
+  actorId   String?
+  payload   Json
+  match     Match    @relation(fields: [matchId], references: [id])
+}
+
+model CoinLedger {
+  id             String   @id @default(cuid())
+  matchId        String
+  playerId       String
+  amount         Int
+  reason         String
+  timestamp      DateTime
+  relatedEventId String?
+  match          Match    @relation(fields: [matchId], references: [id])
+}
+
+model LocationPing {
+  id         String   @id @default(cuid())
+  matchId    String
+  userId     String
+  lat        Float
+  lon        Float
+  accuracy   Float
+  timestamp  DateTime
+  source     String
+  trustScore Float
+  match      Match    @relation(fields: [matchId], references: [id])
+}
+
+model Action {
+  id             String   @id @default(cuid())
+  matchId        String
+  actorId        String
+  type           String
+  idempotencyKey String
+  timestamp      DateTime
+  payload        Json
+  match          Match    @relation(fields: [matchId], references: [id])
+
+  @@unique([matchId, idempotencyKey])
+}
+
+model Upload {
+  id        String   @id @default(cuid())
+  matchId   String?
+  userId    String?
+  kind      String
+  url       String
+  mime      String
+  createdAt DateTime @default(now())
+}

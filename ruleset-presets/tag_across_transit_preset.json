@@ -1,0 +1,28 @@
+{
+  "mode": "tag_across_transit",
+  "tagAcrossTransit": {
+    "headStartSeconds": 2700,
+    "vetoLockoutSeconds": 1800,
+    "powerupCostCoins": 250,
+    "powerupTypes": ["DOUBLE_NEXT_REWARD", "DOUBLE_NEXT_VETO", "TRACKER_OFF_X_MIN"],
+    "tagRadiusMeters": 50,
+    "tagDwellSeconds": 10,
+    "revealPolicy": {
+      "opponents": "fuzzy",
+      "delaySeconds": 180,
+      "fuzzMeters": 200,
+      "windows": [],
+      "perPlayer": {},
+      "perTeam": {}
+    },
+    "transportCostModel": "NONE",
+    "transportCostPerMinuteCoins": 0,
+    "transportCostPerBoardingCoins": 0,
+    "runnerRotation": "AFTER_TAG",
+    "winLocations": [],
+    "winCondition": "REACH_DESTINATION",
+    "roundTimeLimitSeconds": 14400,
+    "allowPowerupStacking": false,
+    "allowNegativeCoins": false
+  }
+}

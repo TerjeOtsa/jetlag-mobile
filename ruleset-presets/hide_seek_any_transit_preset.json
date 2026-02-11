@@ -1,0 +1,35 @@
+{
+  "mode": "hide_seek",
+  "hideSeek": {
+    "hideLeadSeconds": 9000,
+    "roamRadiusMeters": 805,
+    "foundRadiusMeters": 45,
+    "dwellSeconds": 8,
+    "questionCategories": [
+      { "id": "geography", "coinReward": 40, "cooldownSeconds": 1800 },
+      { "id": "transit", "coinReward": 50, "cooldownSeconds": 1800 }
+    ],
+    "categoryCooldownSeconds": 1800,
+    "precisionCategoryCooldownSeconds": 2400,
+    "transportConstraints": "ANY_TRANSIT",
+    "curseCatalog": [
+      {
+        "id": "curse_immobile",
+        "effectType": "SEEKER_IMMOBILE_SECONDS",
+        "baseDurationSeconds": 45,
+        "baseCostCoins": 150,
+        "severityMultiplierPerPip": 0.25
+      },
+      {
+        "id": "curse_no_transit",
+        "effectType": "SEEKER_NO_TRANSIT_X_MIN",
+        "baseDurationSeconds": 180,
+        "baseCostCoins": 180,
+        "severityMultiplierPerPip": 0.2
+      }
+    ],
+    "responseTimeoutSeconds": 120,
+    "localityThresholdMeters": 1000,
+    "allowNegativeCoins": false
+  }
+}

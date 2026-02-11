@@ -1,0 +1,12 @@
+{
+  "mode": "classic_tag",
+  "classicTag": {
+    "tagRadiusMeters": 30,
+    "dwellSeconds": 5,
+    "safeZones": [],
+    "safeTimeSeconds": 5,
+    "freezeTimeSeconds": 3,
+    "allowCoinMiniChallenges": true,
+    "allowNegativeCoins": false
+  }
+}
